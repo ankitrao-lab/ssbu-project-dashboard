@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSBU Project Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1><i class="fas fa-project-diagram"></i> SSBU Project Dashboard</h1>
+                    <p class="subtitle">Self-Serve Business Unit - Project Tracker</p>
+                </div>
+                <div class="header-right">
+                    <div class="last-update">
+                        <i class="fas fa-clock"></i>
+                        <span id="lastUpdate">Loading...</span>
+                    </div>
+                    <button class="refresh-btn" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard">
+            <!-- Overview Cards -->
+            <section class="overview-section">
+                <div class="stats-cards">
+                    <div class="stat-card total">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalProjects">-</h3>
+                            <p>Total Projects</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card success">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="onTrackProjects">-</h3>
+                            <p>On Track</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="atRiskProjects">-</h3>
+                            <p>At Risk</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card danger">
+                        <div class="stat-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="delayedProjects">-</h3>
+                            <p>Delayed</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alert Section -->
+            <section class="alerts-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-bell"></i> Urgent Attention</h2>
+                </div>
+                <div id="urgentAlerts" class="alerts-container">
+                    <!-- Alerts will be populated here -->
+                </div>
+            </section>
+
+            <!-- Team Tabs -->
+            <section class="teams-section">
+                <div class="tab-container">
+                    <div class="tabs">
+                        <button class="tab active" onclick="switchTab('sp')">
+                            <i class="fas fa-chart-line"></i> S&P Team
+                        </button>
+                        <button class="tab" onclick="switchTab('solutions')">
+                            <i class="fas fa-tools"></i> Solutions Team  
+                        </button>
+                        <button class="tab" onclick="switchTab('executive')">
+                            <i class="fas fa-crown"></i> Executive View
+                        </button>
+                    </div>
+
+                    <!-- S&P Team Tab -->
+                    <div id="sp-tab" class="tab-content active">
+                        <div class="team-header">
+                            <h3>Strategy & Planning Team</h3>
+                            <p>Business planning, strategy, and analysis projects</p>
+                        </div>
+                        <div id="spProjects" class="projects-grid">
+                            <!-- S&P Projects will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Solutions Team Tab -->
+                    <div id="solutions-tab" class="tab-content">
+                        <div class="team-header">
+                            <h3>Solutions Team</h3>
+                            <p>Country development and platform specialist projects</p>
+                        </div>
+                        <div id="solutionsProjects" class="projects-grid">
+                            <!-- Solutions Projects will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Executive Tab -->
+                    <div id="executive-tab" class="tab-content">
+                        <div class="team-header">
+                            <h3>Executive Dashboard</h3>
+                            <p>High-level overview for leadership</p>
+                        </div>
+                        <div class="executive-content">
+                            <div class="executive-metrics">
+                                <div class="metric-card">
+                                    <h4>P0 Projects Health</h4>
+                                    <div id="p0Health" class="health-indicator">Loading...</div>
+                                </div>
+                                <div class="metric-card">
+                                    <h4>Team Bandwidth</h4>
+                                    <div id="teamBandwidth" class="bandwidth-chart">Loading...</div>
+                                </div>
+                                <div class="metric-card">
+                                    <h4>Recent Completions</h4>
+                                    <div id="recentWins" class="wins-list">Loading...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Updates -->
+            <section class="updates-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Recent Updates</h2>
+                </div>
+                <div id="recentUpdates" class="updates-timeline">
+                    <!-- Recent updates will be populated here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading project data...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="google-sheets.js"></script>
+    <script src="notifications.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
